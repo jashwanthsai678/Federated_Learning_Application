@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Federated Movie Recommendation System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: #e5e7eb;
+            padding: 40px;
+        }
+        h1 {
+            color: #38bdf8;
+        }
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #334155;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #1e293b;
+        }
+        button {
+            padding: 12px 30px;
+            background: #22c55e;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: black;
+            margin-top: 20px;
+        }
+        .box {
+            background: #020617;
+            padding: 20px;
+            margin: 30px auto;
+            width: 80%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎬 Federated Movie Recommendation System</h1>
+
+<p>
+This system uses <b>Federated Learning</b> to protect user privacy.
+User ratings never leave the device. Only model updates are shared.
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Generate Recommendation</button>
+</form>
+
+{% if user_data %}
+<div class="box">
+<h2>👤 User's Local Ratings (Private)</h2>
+<table>
+<tr>
+    <th>Movie</th>
+    <th>Rating</th>
+    <th>Genres</th>
+</tr>
+{% for movie, rating, genres in user_data %}
+<tr>
+    <td>{{ movie }}</td>
+    <td>{{ rating }}</td>
+    <td>{{ genres }}</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+{% endif %}
+
+{% if genre_preferences %}
+<div class="box">
+<h2>📊 Learned Genre Preferences (Global Model)</h2>
+<table>
+<tr>
+    <th>Genre</th>
+    <th>Weight</th>
+</tr>
+{% for genre, weight in genre_preferences %}
+<tr>
+    <td>{{ genre }}</td>
+    <td>{{ weight }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endif %}
+
+{% if recommendation %}
+<div class="box">
+<h2>🎯 Recommended Movie</h2>
+<p style="font-size:22px;color:#22c55e;">
+{{ recommendation }}
+</p>
+</div>
+{% endif %}
+
+<div class="box">
+<h2>🔐 Privacy Guarantee</h2>
+<ul>
+    <li>No user data stored on server</li>
+    <li>Only numerical model weights shared</li>
+    <li>Safe from data breaches</li>
+</ul>
+</div>
+
+</body>
+</html>

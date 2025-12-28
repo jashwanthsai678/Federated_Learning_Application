@@ -1,0 +1,7 @@
+{
+  "movies": [
+    {"id": 2, "rating": 5},
+    {"id": 3, "rating": 4},
+    {"id": 4, "rating": 5}
+  ]
+}
